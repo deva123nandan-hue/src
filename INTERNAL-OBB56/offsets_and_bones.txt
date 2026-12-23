@@ -1,0 +1,187 @@
+================================================================================
+INTERNAL-KERNAL v2 — COMPLETE OB56 OFFSETS, BONES & INITBASE DUMP
+Source root: D:\INTERNAL KERENAL\Internal-Kernal v2\src
+Dump source: D:\ALL VERSION WITH DUMP\ALL VERSIONS
+================================================================================
+
+--------------------------------------------------------------------------------
+1. INITBASE & IL2CPP ENTRY POINTS (OB56)
+--------------------------------------------------------------------------------
+Definitions (src/kernel/offsets.hpp & InitBase All APK.txt):
+  FF MAX OB56 (com.dts.freefiremax, default):
+    Il2Cpp                  = 0x0 (filled at runtime from libil2cpp.so base)
+    InitBase                = 0xA278514
+    InitBase2               = 0xA278514
+    StaticClass             = 0x5C
+    GameVarDefTypeInfo      = 0x0 (runtime BjScan around InitBase)
+
+  FF India OB56 (com.garena.game.ffi):
+    InitBase                = 0xA148BB8
+    InitBase2               = 0xA148BB8
+    GameVarDefTypeInfo      = 0x0 (runtime BjScan around InitBase)
+
+  FF Normal OB56 (com.dts.freefireth):
+    InitBase                = 0xA150120
+    InitBase2               = 0xA150120
+    GameVarDefTypeInfo      = 0x0 (runtime BjScan around InitBase)
+
+Usage Sites in Project:
+  - src/esp/esp_data.cpp:317
+      Kernel::Read(Offsets::Il2Cpp + Offsets::InitBase, baseGameFacade)
+  - src/esp/esp_data.cpp:322
+      Kernel::Read(Offsets::Il2Cpp + Offsets::InitBase2, baseGameFacade)
+  - src/esp/esp_data.cpp:330
+      ReadPtr32(gameFacade + Offsets::StaticClass, staticGameFacade)
+  - src/esp/silent_aim.cpp:1261
+      kBjScanRadius = 0x200000 (scan window around InitBase)
+  - src/esp/silent_aim.cpp:1405
+      BjScan(static_cast<std::uint32_t>(Offsets::InitBase))
+
+--------------------------------------------------------------------------------
+2. GAME OFFSETS (src/kernel/offsets.hpp — OB56)
+   Format: Name = FF_MAX (default) | FF_NORMAL / India (if different)
+--------------------------------------------------------------------------------
+
+[Match / Game Session]
+  CurrentMatch                  = 0x50
+  MatchStatus                   = 0x8C
+  LocalPlayer                   = 0x94
+  DictionaryEntities            = 0x6C
+
+[Player Base & Data]
+  Player_IsDead                 = 0x50
+  Player_Name                   = 0x360
+  Player_Data                   = 0x48
+  ShadowState                   = 0x1A70      | FF NORMAL/India: 0x1A68
+  Player_ShadowBase             = 0x1A70      | FF NORMAL/India: 0x1A68
+  XPose                         = 0x78
+  Player_IsFemale               = 0x894
+  LevelUp                       = 0x18CC
+  m_PlayerID                    = 0x268
+  m_IsLocalPlayer               = 0x94
+  IsClientBot                   = 0x364
+  PlayerAttributes              = 0x540
+  LocalPlayerAttributes         = 0x540
+  Player_SecondaryWeapon        = 0x3F8
+
+[Avatar & Visibility]
+  AvatarManager                 = 0x544
+  Avatar                        = 0xA8
+  Avatar_IsVisible              = 0x95
+  Avatar_Data                   = 0x14
+  Avatar_Data_IsTeam            = 0x59
+
+[Camera & Aim]
+  FollowCamera                  = 0x4D4
+  Camera                        = 0x18
+  ViewMatrix                    = 0xE0
+  MainCameraTransform           = 0x2CC       | FF NORMAL/India: 0x2C8
+  AimRotation                   = 0x480
+  AuxAimRotation                = 0x480
+  IsAuxAiming                   = 0x4B4
+  NeedLerpAuxAiming             = 0x4B6
+  Lock2X                        = 0x46C
+  RightcameraOffset             = 0x44
+  Upcameraoffset                = 0x48
+  Backcameraoffset              = 0x4C
+  FOVcameraoffset               = 0x50
+  Phase1CameraEulerAnglesY      = 0x50
+
+[Weapon & Shooting]
+  Weapon                        = 0x478
+  WeaponData                    = 0x58
+  WeaponRecoil                  = 0xC
+  WeaponOnHand                  = 0x54
+  Weapon_ItemId                 = 0x494
+  Weapon_IsSighting             = 0x5CC
+  FireIntervalScaleTwo          = 0x1C8
+  isFiring                      = 0x5CC
+  LocalPlayerIsFiring           = 0x5CC
+  sAim1                         = 0x5CC
+  sAim2                         = 0xA54
+  sAim3                         = 0x38
+  sAim4                         = 0x2C
+  arma                          = 0x38
+  tiro                          = 0x2C
+  telepneu                      = 0x0
+  GhostMode                     = 0x38
+  NoReload                      = 0xC1
+  NoReload2                     = 0xC1
+  EAimAssistMode                = 0x4A4
+  m_AimAssist                   = 0x4A4
+  m_TargetHeuristic             = 0xC
+  m_Entity                      = 0xC
+  ColliderHECFNHJKOMN           = 0x528
+  ColliderINICDNFOFJB           = 0x54
+  Vida                          = 0x10
+
+[Silent Aim & Force Aim]
+  SilentLegitIsFiring           = 0x5CC
+  SilentLegitWeaponInfo         = 0xA54
+  SilentLegitGunTip             = 0x38
+  SilentLegitBulletHit          = 0x2C
+  InstantAimRotation            = 0x1424      | FF NORMAL/India: 0x141C
+  RotationCallCounter           = 0x5B0
+  HeadColliderAlt               = 0x18
+  LockedAimingCollider          = 0x54
+
+[Loot / World / Observer / Timer]
+  LevelObjectManager            = 0x60
+  LevelObjectManagerAlt         = 0x64
+  LootTransformComponent        = 0x3C
+  LootPickupList                = 0xDC
+  LootPickupListAlt             = 0xC4
+  LPEIEILIKGC                   = 0x540
+  GameTimer                     = 0x10
+  FixedDeltaTime                = 0x24
+  GameVariables                 = 0xB0
+  CurrentObserver               = 0xB4
+  ObserverPlayer                = 0x28
+
+[GameVarDef (Back Jump / Falling / Sensitivity)]
+  GameVarDefTypeInfo            = 0x0 (runtime scan)
+  EnableAccelerationOnFalling   = 0x2B63      | FF NORMAL/India: 0x2B43
+  EnableLowFallingSwapWeapon    = 0x2ED1      | FF NORMAL/India: 0x2EB1
+  GameVarRotSensMin             = 0x10D4
+  GameVarRotSensMax             = 0x10D8
+  GameVarAimRotSensMin          = 0x10DC
+  GameVarAimRotSensMax          = 0x10E0
+
+[Skin / Cloth Changer]
+  WeaponSkinMap                 = 0x18D8
+  WardrobeClass                 = 0xA987F88
+  WardrobeClass2                = 0xA987C68
+
+--------------------------------------------------------------------------------
+3. BONE OFFSETS (Offsets::Bones in src/kernel/offsets.hpp — OB56, ALL 3 VERSIONS)
+--------------------------------------------------------------------------------
+  RightHand                     = 0x4D8
+  Head                          = 0x4DC
+  Hip                           = 0x4E0
+  Spine                         = 0x4E4
+  Neck                          = 0x4E4
+  RightEye                      = 0x4E8
+  Breast                        = 0x4E8
+  Groin                         = 0x4EC
+  Root                          = 0x4F0
+  RootBone                      = 0x4F4
+  LeftAnkle                     = 0x4F8
+  RightAnkle                    = 0x4FC
+  LeftFoot                      = 0x500
+  RightFoot                     = 0x504
+  LeftHand                      = 0x508
+  LeftShoulder                  = 0x510
+  RightShoulder                 = 0x514
+  RightWrist                    = 0x518
+  LeftWrist                     = 0x51C
+  LeftWristJoint                = LeftWrist (0x51C)
+  RightElbow                    = 0x520
+  LeftElbow                     = 0x524
+  HeadCollider                  = 0x528
+  m_SpineBone                   = 0x600
+  m_ShoulderBone                = 0x604
+  m_RightLegBone                = 0x608
+  m_HeadBone                    = 0x60C
+  m_HipsBone                    = 0x67C
+  m_BoneLeftWeapon              = 0x614
+================================================================================
